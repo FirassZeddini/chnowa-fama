@@ -10,12 +10,13 @@ export interface EventItem {
   startDate: string;
   endDate?: string;
   createdAt: string;
-  organization: {
-    id: number;
-    name: string;
-  };
+  organization: Organization
 }
 
+export interface Organization {
+    id: number;
+    name: string;
+}
 export interface EventRequest {
   title: string;
   description: string;

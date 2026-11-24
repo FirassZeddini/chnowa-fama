@@ -1,0 +1,12 @@
+<div class="container py-4">
+    <h1 class="mb-4">Chnowa Fama?</h1>
+    <div class="row g-4">
+        @for (event of events() ; track event.id) {
+            <div class="col-md-6 col-lg-4">
+                <app-event-card [event]="event"></app-event-card>
+            </div>
+        } @empty {
+            <p>No events yet.</p>
+        }
+    </div>
+</div>

@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { EventList } from './pages/event-list/event-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [EventList],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
