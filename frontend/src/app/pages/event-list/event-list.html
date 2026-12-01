@@ -1,12 +1,65 @@
-<div class="container py-4">
-    <h1 class="mb-4">Chnowa Fama?</h1>
-    <div class="row g-4">
-        @for (event of events() ; track event.id) {
-            <div class="col-md-6 col-lg-4">
-                <app-event-card [event]="event"></app-event-card>
-            </div>
+<main>
+  <app-hero />
+  <section class="events-section" id="events" aria-labelledby="events-title">
+    <div class="container">
+      <header class="events-heading">
+        <p class="section-eyebrow">FIND YOUR NEXT THING</p>
+        <h2 id="events-title">Chnowa Fama this week?</h2>
+        <p class="section-description">
+          Discover events, meet your people, and show up for what you love.
+        </p>
+      </header>
+
+      <div class="event-filters" aria-label="Filter events">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.3"></circle>
+            <path d="m15.4 15.4 4.2 4.2"></path>
+          </svg>
+          <input
+            type="search"
+            placeholder="Search events, organizations, or cities"
+            aria-label="Search events, organizations, or cities"
+            [value]="searchQuery()"
+            (input)="onSearch($event)"
+          />
+        </label>
+
+        <label class="select-field">
+          <span class="visually-hidden">Filter by category</span>
+          <select [value]="selectedCategory()" (change)="onCategoryChange($event)">
+            <option value="">All categories</option>
+            @for (category of categories(); track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span class="visually-hidden">Filter by price</span>
+          <select [value]="selectedPrice()" (change)="onPriceChange($event)">
+            <option value="all">Any price</option>
+            <option value="free">Free</option>
+            <option value="paid">Paid</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span class="visually-hidden">Sort events</span>
+          <select [value]="sortOrder()" (change)="onSortChange($event)">
+            <option value="soonest">Soonest first</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="event-grid">
+        @for (event of filteredEvents(); track event.id) {
+          <app-event-card [event]="event"></app-event-card>
         } @empty {
-            <p>No events yet.</p>
+          <p class="empty-state">No events match your filters.</p>
         }
+      </div>
     </div>
-</div>
+  </section>
+</main>
