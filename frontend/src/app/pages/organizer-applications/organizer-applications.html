@@ -1,0 +1,93 @@
+<main class="organizer-applications-page">
+  <div class="container">
+    <a class="back-link" routerLink="/">Back to events</a>
+    <section class="applications-card" aria-labelledby="applications-title">
+      <p class="eyebrow">ORGANIZER</p>
+      <h1 id="applications-title">Review Applications</h1>
+
+      @if (isLoading()) {
+        <p class="page-state" role="status">Loading applications...</p>
+      } @else if (pageError()) {
+        <p class="form-error" role="alert">{{ pageError() }}</p>
+        <button type="button" (click)="loadApplications()">Try again</button>
+      } @else if (applications().length === 0) {
+        <div class="empty-state">
+          <p>There are no applications for your events yet.</p>
+          <a routerLink="/">Browse events</a>
+        </div>
+      } @else {
+        <ul class="application-list">
+          @for (application of applications(); track application.id) {
+            <li class="application-item">
+              <div class="application-heading">
+                <a [routerLink]="['/events', application.eventId]">
+                  {{ application.eventTitle }}
+                </a>
+                <span
+                  class="status-badge"
+                  [class]="'status-badge status-' + application.status.toLowerCase()"
+                >
+                  {{ application.status }}
+                </span>
+              </div>
+              <p class="student-details">
+                {{ application.studentName }} ·
+                <a [href]="'mailto:' + application.studentEmail">
+                  {{ application.studentEmail }}
+                </a>
+              </p>
+              <p class="submitted-at">
+                Submitted {{ application.submittedAt | date: 'd MMM yyyy, HH:mm' }}
+              </p>
+
+              @if (application.status === 'PENDING') {
+                <div class="review-actions">
+                  <button
+                    class="accept-button"
+                    type="button"
+                    [disabled]="reviewingApplicationId() !== null"
+                    (click)="review(application, 'ACCEPTED')"
+                  >
+                    {{
+                      reviewingApplicationId() === application.id &&
+                      reviewingDecision() === 'ACCEPTED'
+                        ? 'Saving...'
+                        : 'Accept'
+                    }}
+                  </button>
+                  <button
+                    class="reject-button"
+                    type="button"
+                    [disabled]="reviewingApplicationId() !== null"
+                    (click)="review(application, 'REJECTED')"
+                  >
+                    {{
+                      reviewingApplicationId() === application.id &&
+                      reviewingDecision() === 'REJECTED'
+                        ? 'Saving...'
+                        : 'Reject'
+                    }}
+                  </button>
+                </div>
+              }
+
+              @if (reviewingApplicationId() === application.id) {
+                <p class="page-state" role="status">Saving your decision...</p>
+              }
+              @if (reviewedApplicationId() === application.id) {
+                <p class="success-message" role="status">
+                  Application {{ application.status.toLowerCase() }}.
+                </p>
+              }
+              @if (reviewErrors()[application.id]) {
+                <p class="form-error" role="alert">
+                  {{ reviewErrors()[application.id] }}
+                </p>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</main>

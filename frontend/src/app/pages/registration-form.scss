@@ -1,0 +1,151 @@
+:host {
+  background: #f5f7f9;
+  display: block;
+  min-height: 100%;
+}
+
+.registration-page {
+  display: flex;
+  justify-content: center;
+  padding: 36px 16px 48px;
+}
+
+.registration-card {
+  background: #fff;
+  border: 1px solid #e4e9ec;
+  border-radius: 14px;
+  box-shadow: 0 9px 24px rgb(29 51 67 / 12%);
+  box-sizing: border-box;
+  max-width: 520px;
+  padding: 32px;
+  width: 100%;
+}
+
+.eyebrow {
+  color: #d94b40;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  color: #1d3343;
+  font-size: 27px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.intro {
+  color: #73808b;
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  color: #1d3343;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+input,
+textarea {
+  border: 1px solid #dce2e6;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #1d3343;
+  font: inherit;
+  font-size: 14px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+input {
+  height: 42px;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #1d6971;
+  outline: 2px solid rgb(29 105 113 / 15%);
+}
+
+.field-error,
+.form-error {
+  color: #b43c33;
+  font-size: 12px;
+  margin: -12px 0 14px;
+}
+
+.form-error {
+  margin: 0 0 14px;
+}
+
+button {
+  background: #d94b40;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+button:hover:not(:disabled) {
+  background: #c83e34;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.success-message,
+.pending-message {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 18px 0 0;
+}
+
+.success-message {
+  color: #287149;
+}
+
+.pending-message {
+  background: #fff6df;
+  border-radius: 6px;
+  color: #795a12;
+  padding: 12px;
+}
+
+.account-link {
+  color: #667580;
+  font-size: 12px;
+  margin: 16px 0 0;
+}
+
+.account-link a {
+  color: #1d6971;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .registration-card {
+    padding: 24px;
+  }
+}

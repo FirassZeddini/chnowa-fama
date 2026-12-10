@@ -1,0 +1,170 @@
+<main class="event-editor-page">
+  <div class="container">
+    <a class="back-link" routerLink="/">Back to events</a>
+    <section class="event-editor-card" aria-labelledby="editor-title">
+      <p class="eyebrow">ORGANIZER</p>
+      <h1 id="editor-title">{{ editId() ? 'Edit event' : 'Create event' }}</h1>
+
+      @if (isLoading()) {
+        <p class="page-state" role="status">Loading event...</p>
+      } @else if (pageError()) {
+        <p class="form-error" role="alert">{{ pageError() }}</p>
+      } @else if (eventDeleted()) {
+        <p class="success-message" role="status">Event deleted successfully.</p>
+        <a class="back-link" routerLink="/">Back to events</a>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <label for="title">Title</label>
+          <input id="title" type="text" formControlName="title" maxlength="180" />
+          @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+            <p class="field-error">Title is required.</p>
+          } @else if (form.controls.title.touched && form.controls.title.hasError('pattern')) {
+            <p class="field-error">Title cannot contain only spaces.</p>
+          } @else if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+            <p class="field-error">Title must be no more than 180 characters.</p>
+          } @else if (serverFieldErrors()['title']) {
+            <p class="field-error">{{ serverFieldErrors()['title'] }}</p>
+          }
+
+          <label for="description">Description</label>
+          <textarea id="description" formControlName="description" rows="5" maxlength="3000"></textarea>
+          @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+            <p class="field-error">Description is required.</p>
+          } @else if (form.controls.description.touched && form.controls.description.hasError('pattern')) {
+            <p class="field-error">Description cannot contain only spaces.</p>
+          } @else if (form.controls.description.touched && form.controls.description.hasError('maxlength')) {
+            <p class="field-error">Description must be no more than 3000 characters.</p>
+          } @else if (serverFieldErrors()['description']) {
+            <p class="field-error">{{ serverFieldErrors()['description'] }}</p>
+          }
+
+          <label for="category">Category</label>
+          <input id="category" type="text" formControlName="category" maxlength="60" />
+          @if (form.controls.category.touched && form.controls.category.hasError('required')) {
+            <p class="field-error">Category is required.</p>
+          } @else if (form.controls.category.touched && form.controls.category.hasError('pattern')) {
+            <p class="field-error">Category cannot contain only spaces.</p>
+          } @else if (form.controls.category.touched && form.controls.category.hasError('maxlength')) {
+            <p class="field-error">Category must be no more than 60 characters.</p>
+          } @else if (serverFieldErrors()['category']) {
+            <p class="field-error">{{ serverFieldErrors()['category'] }}</p>
+          }
+
+          <label for="location">Location</label>
+          <input id="location" type="text" formControlName="location" maxlength="180" />
+          @if (form.controls.location.touched && form.controls.location.hasError('required')) {
+            <p class="field-error">Location is required.</p>
+          } @else if (form.controls.location.touched && form.controls.location.hasError('pattern')) {
+            <p class="field-error">Location cannot contain only spaces.</p>
+          } @else if (form.controls.location.touched && form.controls.location.hasError('maxlength')) {
+            <p class="field-error">Location must be no more than 180 characters.</p>
+          } @else if (serverFieldErrors()['location']) {
+            <p class="field-error">{{ serverFieldErrors()['location'] }}</p>
+          }
+
+          <label for="price">Price (TND)</label>
+          <input
+            id="price"
+            type="number"
+            formControlName="price"
+            min="0"
+            max="99999999.99"
+            step="0.01"
+          />
+          @if (form.controls.price.touched && form.controls.price.hasError('required')) {
+            <p class="field-error">Price is required. Enter 0 for a free event.</p>
+          } @else if (form.controls.price.touched && form.controls.price.hasError('min')) {
+            <p class="field-error">Price cannot be negative.</p>
+          } @else if (form.controls.price.touched && form.controls.price.hasError('max')) {
+            <p class="field-error">Price exceeds the allowed maximum.</p>
+          } @else if (form.controls.price.touched && form.controls.price.hasError('pattern')) {
+            <p class="field-error">Price must have at most 8 integer and 2 decimal digits.</p>
+          } @else if (serverFieldErrors()['price']) {
+            <p class="field-error">{{ serverFieldErrors()['price'] }}</p>
+          }
+
+          <label for="image-url">Image URL (optional)</label>
+          <input
+            id="image-url"
+            type="url"
+            formControlName="imageUrl"
+            maxlength="500"
+            placeholder="https://example.com/event.jpg"
+          />
+          @if (form.controls.imageUrl.touched && form.controls.imageUrl.hasError('pattern')) {
+            <p class="field-error">Enter an absolute HTTP or HTTPS URL.</p>
+          } @else if (form.controls.imageUrl.touched && form.controls.imageUrl.hasError('maxlength')) {
+            <p class="field-error">Image URL must be no more than 500 characters.</p>
+          } @else if (serverFieldErrors()['imageUrl']) {
+            <p class="field-error">{{ serverFieldErrors()['imageUrl'] }}</p>
+          }
+
+          <label for="deadline">Application deadline</label>
+          <input id="deadline" type="datetime-local" formControlName="applicationDeadline" />
+          @if (form.controls.applicationDeadline.touched && form.controls.applicationDeadline.hasError('required')) {
+            <p class="field-error">Application deadline is required.</p>
+          } @else if (form.hasError('deadlineAfterStart')) {
+            <p class="field-error">Application deadline must be before the event starts.</p>
+          } @else if (serverFieldErrors()['applicationDeadline']) {
+            <p class="field-error">{{ serverFieldErrors()['applicationDeadline'] }}</p>
+          }
+
+          <label for="start-date">Start date and time</label>
+          <input id="start-date" type="datetime-local" formControlName="startDate" />
+          @if (form.controls.startDate.touched && form.controls.startDate.hasError('required')) {
+            <p class="field-error">Start date is required.</p>
+          } @else if (serverFieldErrors()['startDate']) {
+            <p class="field-error">{{ serverFieldErrors()['startDate'] }}</p>
+          }
+
+          <label for="end-date">End date and time (optional)</label>
+          <input id="end-date" type="datetime-local" formControlName="endDate" />
+          @if (form.hasError('endBeforeStart')) {
+            <p class="field-error">End date cannot be before the start date.</p>
+          } @else if (serverFieldErrors()['endDate']) {
+            <p class="field-error">{{ serverFieldErrors()['endDate'] }}</p>
+          }
+
+          @if (serverMessage()) {
+            <p class="form-error" role="alert">{{ serverMessage() }}</p>
+          }
+
+          @if (isSubmitting()) {
+            <p class="page-state" role="status">Saving event...</p>
+          }
+
+          <button type="submit" [disabled]="isSubmitting() || isDeleting()">
+            {{ isSubmitting() ? 'Saving...' : editId() ? 'Save changes' : 'Create event' }}
+          </button>
+        </form>
+
+        @if (successMessage()) {
+          <p class="success-message" role="status">
+            {{ successMessage() }}
+            @if (savedEventId(); as eventId) {
+              <a [routerLink]="['/events', eventId]">View event</a>
+            }
+          </p>
+        }
+
+        @if (editId() !== null) {
+          <section class="danger-zone" aria-labelledby="delete-event-title">
+            <h2 id="delete-event-title">Delete event</h2>
+            <p>This permanently removes the event if the server allows it.</p>
+            @if (isDeleting()) {
+              <p class="page-state" role="status">Deleting event...</p>
+            }
+            <button
+              class="delete-button"
+              type="button"
+              [disabled]="isDeleting() || isSubmitting()"
+              (click)="deleteEvent()"
+            >
+              {{ isDeleting() ? 'Deleting...' : 'Delete event' }}
+            </button>
+          </section>
+        }
+      }
+    </section>
+  </div>
+</main>

@@ -1,6 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { finalize } from 'rxjs';
 import { EventCard } from '../../components/event-card/event-card';
 import { Hero } from '../../components/hero/hero';
+import { EventItem } from '../../models/event';
 import { EventService } from '../../services/event';
 
 @Component({
@@ -9,14 +11,38 @@ import { EventService } from '../../services/event';
   templateUrl: './event-list.html',
   styleUrl: './event-list.scss',
 })
-export class EventList {
+export class EventList implements OnInit {
   private eventService = inject(EventService);
-  readonly events = this.eventService.events;
-  readonly categories = this.eventService.categories;
+  readonly events = signal<EventItem[]>([]);
+  readonly categories = computed(() =>
+    [...new Set(this.events().map((event) => event.category))].sort(),
+  );
+  readonly isLoading = signal(true);
+  readonly loadError = signal<string | null>(null);
   readonly searchQuery = signal('');
   readonly selectedCategory = signal('');
   readonly selectedPrice = signal('all');
   readonly sortOrder = signal<'soonest' | 'newest'>('soonest');
+
+  ngOnInit(): void {
+    this.loadEvents();
+  }
+
+  loadEvents(): void {
+    this.isLoading.set(true);
+    this.loadError.set(null);
+
+    this.eventService
+      .getAll()
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (events) => this.events.set(events),
+        error: () =>
+          this.loadError.set(
+            'Could not load events. Check your connection and try again.',
+          ),
+      });
+  }
 
   readonly filteredEvents = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();

@@ -1,0 +1,113 @@
+<main class="registration-page">
+  <section class="registration-card" aria-labelledby="registration-title">
+    <p class="eyebrow">ORGANIZATION ACCOUNT</p>
+    <h1 id="registration-title">Register your organization</h1>
+    <p class="intro">Create an account to share events with students.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="full-name">Representative full name</label>
+      <input id="full-name" type="text" formControlName="fullName" autocomplete="name" />
+      @if (form.controls.fullName.touched && form.controls.fullName.hasError('required')) {
+        <p class="field-error">Full name is required.</p>
+      } @else if (form.controls.fullName.touched && form.controls.fullName.hasError('minlength')) {
+        <p class="field-error">Full name must be at least 2 characters.</p>
+      } @else if (form.controls.fullName.touched && form.controls.fullName.hasError('maxlength')) {
+        <p class="field-error">Full name must be no more than 120 characters.</p>
+      } @else if (form.controls.fullName.touched && form.controls.fullName.hasError('pattern')) {
+        <p class="field-error">Full name cannot contain only spaces.</p>
+      } @else if (serverFieldErrors()['fullName']) {
+        <p class="field-error">{{ serverFieldErrors()['fullName'] }}</p>
+      }
+
+      <label for="email">Representative email</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+        <p class="field-error">Email is required.</p>
+      } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+        <p class="field-error">Enter a valid email address.</p>
+      } @else if (form.controls.email.touched && form.controls.email.hasError('maxlength')) {
+        <p class="field-error">Email must be no more than 190 characters.</p>
+      } @else if (serverFieldErrors()['email']) {
+        <p class="field-error">{{ serverFieldErrors()['email'] }}</p>
+      }
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+      @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+        <p class="field-error">Password is required.</p>
+      } @else if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+        <p class="field-error">Password must be at least 8 characters.</p>
+      } @else if (form.controls.password.touched && form.controls.password.hasError('maxlength')) {
+        <p class="field-error">Password must be no more than 100 characters.</p>
+      } @else if (serverFieldErrors()['password']) {
+        <p class="field-error">{{ serverFieldErrors()['password'] }}</p>
+      }
+
+      <label for="confirm-password">Confirm password</label>
+      <input
+        id="confirm-password"
+        type="password"
+        formControlName="confirmPassword"
+        autocomplete="new-password"
+      />
+      @if (form.controls.confirmPassword.touched && form.controls.confirmPassword.hasError('required')) {
+        <p class="field-error">Please confirm your password.</p>
+      } @else if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
+        <p class="field-error">Passwords do not match.</p>
+      }
+
+      <label for="organization-name">Organization name</label>
+      <input id="organization-name" type="text" formControlName="organizationName" />
+      @if (form.controls.organizationName.touched && form.controls.organizationName.hasError('required')) {
+        <p class="field-error">Organization name is required.</p>
+      } @else if (form.controls.organizationName.touched && form.controls.organizationName.hasError('minlength')) {
+        <p class="field-error">Organization name must be at least 2 characters.</p>
+      } @else if (form.controls.organizationName.touched && form.controls.organizationName.hasError('maxlength')) {
+        <p class="field-error">Organization name must be no more than 150 characters.</p>
+      } @else if (form.controls.organizationName.touched && form.controls.organizationName.hasError('pattern')) {
+        <p class="field-error">Organization name cannot contain only spaces.</p>
+      } @else if (serverFieldErrors()['organizationName']) {
+        <p class="field-error">{{ serverFieldErrors()['organizationName'] }}</p>
+      }
+
+      <label for="organization-description">Organization description</label>
+      <textarea
+        id="organization-description"
+        formControlName="organizationDescription"
+        rows="4"
+      ></textarea>
+      @if (form.controls.organizationDescription.touched && form.controls.organizationDescription.hasError('required')) {
+        <p class="field-error">Organization description is required.</p>
+      } @else if (form.controls.organizationDescription.touched && form.controls.organizationDescription.hasError('minlength')) {
+        <p class="field-error">Description must be at least 10 characters.</p>
+      } @else if (form.controls.organizationDescription.touched && form.controls.organizationDescription.hasError('maxlength')) {
+        <p class="field-error">Description must be no more than 1000 characters.</p>
+      } @else if (form.controls.organizationDescription.touched && form.controls.organizationDescription.hasError('pattern')) {
+        <p class="field-error">Description cannot contain only spaces.</p>
+      } @else if (serverFieldErrors()['organizationDescription']) {
+        <p class="field-error">{{ serverFieldErrors()['organizationDescription'] }}</p>
+      }
+
+      @if (serverMessage()) {
+        <p class="form-error" role="alert">{{ serverMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Creating account...' : 'Create organization account' }}
+      </button>
+    </form>
+
+    @if (registrationComplete()) {
+      @if (accountPending()) {
+        <p class="pending-message" role="status">
+          Your organization account is pending admin approval. You cannot publish events until it is approved.
+        </p>
+      } @else {
+        <p class="success-message" role="status">Organization registration completed.</p>
+      }
+    }
+
+    <p class="account-link">Register as a student? <a routerLink="/register/student">Create a student account</a></p>
+    <p class="account-link">Already have an account? <a routerLink="/login">Sign in</a></p>
+  </section>
+</main>

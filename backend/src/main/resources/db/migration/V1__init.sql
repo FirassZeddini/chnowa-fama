@@ -1,0 +1,2 @@
+-- Phase 1 Flyway baseline migration for Chnowa Fama?.
+-- Domain tables (users, organizations, events, applications) will be added in Phases 2-4.

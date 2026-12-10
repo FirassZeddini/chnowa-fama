@@ -1,0 +1,101 @@
+<main class="event-detail-page">
+  <div class="container">
+    <a class="back-link" routerLink="/">Back to events</a>
+
+    @if (state(); as detailState) {
+      @switch (detailState.kind) {
+        @case ('loading') {
+          <p class="page-state" role="status">Loading event...</p>
+        }
+        @case ('not-found') {
+          <section class="page-state" aria-labelledby="not-found-title">
+            <h1 id="not-found-title">Event not found</h1>
+            <p>This event may have been removed or is no longer available.</p>
+          </section>
+        }
+        @case ('error') {
+          <p class="page-state" role="alert">{{ detailState.message }}</p>
+        }
+        @case ('loaded') {
+          <article class="event-detail-card">
+            @if (detailState.event.imageUrl) {
+              <img
+                class="event-detail-image"
+                [src]="detailState.event.imageUrl"
+                [alt]="detailState.event.title"
+              />
+            }
+
+            <div class="event-detail-content">
+              <p class="category">{{ detailState.event.category }}</p>
+              <h1>{{ detailState.event.title }}</h1>
+              @if (canEditEvent()) {
+                <a
+                  class="edit-event-link"
+                  [routerLink]="['/organizer/events', detailState.event.id, 'edit']"
+                >
+                  Edit event
+                </a>
+              }
+              <p class="organization">Organized by {{ detailState.event.organization.name }}</p>
+              <p class="description">{{ detailState.event.description }}</p>
+
+              <dl class="event-facts">
+                <div>
+                  <dt>Location</dt>
+                  <dd>{{ detailState.event.location }}</dd>
+                </div>
+                <div>
+                  <dt>Date</dt>
+                  <dd>
+                    {{ detailState.event.startDate | date: 'd MMM yyyy, HH:mm' }}
+                    @if (detailState.event.endDate) {
+                      – {{ detailState.event.endDate | date: 'd MMM yyyy, HH:mm' }}
+                    }
+                  </dd>
+                </div>
+                <div>
+                  <dt>Application deadline</dt>
+                  <dd>{{ detailState.event.applicationDeadline | date: 'd MMM yyyy, HH:mm' }}</dd>
+                </div>
+                <div>
+                  <dt>Price</dt>
+                  <dd>{{ detailState.event.price === 0 ? 'Free' : detailState.event.price + ' TND' }}</dd>
+                </div>
+              </dl>
+
+              @if (isStudent()) {
+                <section class="application-action" aria-label="Apply to this event">
+                  @if (applicationSubmitted()) {
+                    <p class="application-success" role="status">
+                      Your application was submitted.
+                      <a routerLink="/student/applications">View My Applications</a>
+                    </p>
+                  } @else {
+                    @if (applicationError()) {
+                      <p class="application-error" role="alert">{{ applicationError() }}</p>
+                    }
+                    @if (isSubmittingApplication()) {
+                      <p role="status">Submitting your application...</p>
+                    }
+                    <button
+                      type="button"
+                      [disabled]="isSubmittingApplication()"
+                      (click)="applyToEvent()"
+                    >
+                      {{ isSubmittingApplication() ? 'Submitting...' : 'Apply to event' }}
+                    </button>
+                  }
+                </section>
+              } @else if (!isSignedIn()) {
+                <p class="application-login">
+                  <a routerLink="/login">Sign in as a student</a> to apply to this event.
+                </p>
+              }
+            </div>
+          </article>
+        }
+      }
+    }
+  </div>
+</main>

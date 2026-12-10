@@ -12,7 +12,7 @@
     </div>
 
     <div class="event-card-content">
-      <h3>{{ event.title }}</h3>
+      <h3><a [routerLink]="['/events', event.id]">{{ event.title }}</a></h3>
       <p class="organization">by {{ event.organization.name }}</p>
       <p class="event-description">{{ event.description }}</p>
 
@@ -37,8 +37,10 @@
         Apply before {{ event.applicationDeadline | date: 'd MMM yyyy' }}
       </p>
 
-      <button class="apply-button" (click)="onApplyClick()" [disabled]="isDeadlinePassed">
-        {{ isDeadlinePassed ? 'Deadline passed' : 'Apply' }}
-      </button>
+      @if (isDeadlinePassed) {
+        <button class="apply-button" type="button" disabled>Deadline passed</button>
+      } @else {
+        <a class="apply-button" [routerLink]="['/events', event.id]">View &amp; apply</a>
+      }
     </div>
 </article>

@@ -1,0 +1,44 @@
+<main class="organizations-page">
+  <section class="container" aria-labelledby="organizations-title">
+    <header class="organizations-heading">
+      <p class="section-eyebrow">OUR COMMUNITY</p>
+      <h1 id="organizations-title">Organizations</h1>
+      <p class="section-description">
+        Discover approved organizations bringing student events to the community.
+      </p>
+    </header>
+
+    <label class="search-field">
+      <span class="visually-hidden">Search organizations</span>
+      <input
+        type="search"
+        placeholder="Search by organization or description"
+        aria-label="Search organizations"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </label>
+
+    @if (isLoading()) {
+      <p class="page-state" role="status">Loading organizations...</p>
+    } @else if (loadError()) {
+      <div class="error-state" role="alert">
+        <p>{{ loadError() }}</p>
+        <button type="button" (click)="loadOrganizations()">Try again</button>
+      </div>
+    } @else if (organizations().length === 0) {
+      <p class="empty-state">There are no approved organizations listed yet.</p>
+    } @else {
+      <ul class="organization-grid">
+        @for (organization of filteredOrganizations(); track organization.id) {
+          <li class="organization-card">
+            <h2>{{ organization.name }}</h2>
+            <p>{{ organization.description }}</p>
+          </li>
+        } @empty {
+          <li class="empty-state">No organizations match your search.</li>
+        }
+      </ul>
+    }
+  </section>
+</main>

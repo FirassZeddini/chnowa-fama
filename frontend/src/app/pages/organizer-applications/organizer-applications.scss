@@ -1,0 +1,161 @@
+:host {
+  background: #f5f7f9;
+  display: block;
+  min-height: 100%;
+}
+
+.organizer-applications-page {
+  padding: 28px 16px 48px;
+}
+
+.organizer-applications-page .container {
+  max-width: 860px;
+}
+
+.back-link {
+  color: #52616d;
+  display: inline-block;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.applications-card {
+  background: #fff;
+  border: 1px solid #e4e9ec;
+  border-radius: 14px;
+  box-shadow: 0 9px 24px rgb(29 51 67 / 12%);
+  padding: 28px;
+}
+
+.eyebrow {
+  color: #d94b40;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  color: #1d3343;
+  font-size: 27px;
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+
+.page-state,
+.student-details,
+.submitted-at {
+  color: #52616d;
+  font-size: 13px;
+}
+
+.student-details a {
+  color: #1d6971;
+}
+
+.form-error {
+  background: #fff1ef;
+  border-radius: 6px;
+  color: #b43c33;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+
+.empty-state {
+  color: #52616d;
+}
+
+.empty-state a,
+.application-heading a {
+  color: #1d6971;
+  font-weight: 600;
+}
+
+.application-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.application-item {
+  border-top: 1px solid #e4e9ec;
+  padding: 18px 0;
+}
+
+.application-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.application-heading a {
+  font-size: 16px;
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.status-pending {
+  background: #fff3d6;
+  color: #7d5d08;
+}
+
+.status-accepted {
+  background: #e4f5ea;
+  color: #287149;
+}
+
+.status-rejected {
+  background: #fff1ef;
+  color: #b43c33;
+}
+
+.status-withdrawn {
+  background: #edf0f2;
+  color: #52616d;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  background: #1d6971;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.reject-button {
+  background: #fff;
+  border: 1px solid #b43c33;
+  color: #b43c33;
+}
+
+.success-message {
+  color: #287149;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .applications-card {
+    padding: 20px;
+  }
+}

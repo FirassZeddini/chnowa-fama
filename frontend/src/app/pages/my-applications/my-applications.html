@@ -1,0 +1,69 @@
+<main class="my-applications-page">
+  <div class="container">
+    <a class="back-link" routerLink="/">Back to events</a>
+    <section class="applications-card" aria-labelledby="applications-title">
+      <p class="eyebrow">STUDENT</p>
+      <h1 id="applications-title">My Applications</h1>
+
+      @if (isLoading()) {
+        <p class="page-state" role="status">Loading your applications...</p>
+      } @else if (pageError()) {
+        <p class="form-error" role="alert">{{ pageError() }}</p>
+        <button type="button" (click)="loadApplications()">Try again</button>
+      } @else if (applications().length === 0) {
+        <div class="empty-state">
+          <p>You have not applied to any events yet.</p>
+          <a routerLink="/">Browse events</a>
+        </div>
+      } @else {
+        <ul class="application-list">
+          @for (application of applications(); track application.id) {
+            <li class="application-item">
+              <div class="application-heading">
+                <a [routerLink]="['/events', application.eventId]">
+                  Event #{{ application.eventId }}
+                </a>
+                <span
+                  class="status-badge"
+                  [class]="'status-badge status-' + application.status.toLowerCase()"
+                >
+                  {{ application.status }}
+                </span>
+              </div>
+              <p class="submitted-at">
+                Submitted {{ application.submittedAt | date: 'd MMM yyyy, HH:mm' }}
+              </p>
+
+              @if (application.status === 'PENDING') {
+                <button
+                  class="withdraw-button"
+                  type="button"
+                  [disabled]="isWithdrawingId() !== null"
+                  (click)="withdraw(application)"
+                >
+                  {{
+                    isWithdrawingId() === application.id
+                      ? 'Withdrawing...'
+                      : 'Withdraw application'
+                  }}
+                </button>
+              }
+
+              @if (isWithdrawingId() === application.id) {
+                <p class="page-state" role="status">Withdrawing application...</p>
+              }
+              @if (withdrawnApplicationId() === application.id) {
+                <p class="success-message" role="status">Application withdrawn.</p>
+              }
+              @if (withdrawalErrors()[application.id]) {
+                <p class="form-error" role="alert">
+                  {{ withdrawalErrors()[application.id] }}
+                </p>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</main>

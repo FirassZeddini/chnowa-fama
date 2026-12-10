@@ -1,0 +1,132 @@
+:host {
+  background: #f5f7f9;
+  display: block;
+  min-height: 100%;
+}
+
+.organizations-page {
+  padding: 36px 16px 48px;
+}
+
+.organizations-page .container {
+  max-width: 1080px;
+}
+
+.organizations-heading {
+  margin-bottom: 20px;
+}
+
+.section-eyebrow {
+  color: #d94b40;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  color: #1d3343;
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.section-description {
+  color: #73808b;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.search-field {
+  background: #fff;
+  border: 1px solid #e4e9ec;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 20px;
+  max-width: 520px;
+  padding: 0 12px;
+}
+
+.search-field input {
+  background: transparent;
+  border: 0;
+  color: #1d3343;
+  font: inherit;
+  font-size: 14px;
+  height: 42px;
+  outline: 0;
+  width: 100%;
+}
+
+.page-state,
+.empty-state,
+.error-state {
+  color: #73808b;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.organization-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.organization-card {
+  background: #fff;
+  border: 1px solid #e4e9ec;
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgb(29 51 67 / 7%);
+  min-height: 130px;
+  padding: 20px;
+}
+
+.organization-card h2 {
+  color: #1d6971;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.organization-card p {
+  color: #52616d;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.organization-grid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.error-state p {
+  margin-bottom: 8px;
+}
+
+.error-state button {
+  background: #d94b40;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  padding: 8px 12px;
+}
+
+@media (max-width: 900px) {
+  .organization-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .organizations-page {
+    padding-top: 24px;
+  }
+
+  .organization-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,169 @@
+:host {
+  background: #f5f7f9;
+  display: block;
+  min-height: 300px;
+}
+
+.event-detail-page {
+  padding: 28px 0 48px;
+}
+
+.event-detail-page .container {
+  max-width: 960px;
+}
+
+.back-link {
+  color: #52616d;
+  display: inline-block;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.event-detail-card {
+  background: #fff;
+  border: 1px solid #e4e9ec;
+  border-radius: 14px;
+  box-shadow: 0 9px 24px rgb(29 51 67 / 12%);
+  overflow: hidden;
+}
+
+.event-detail-image {
+  display: block;
+  max-height: 380px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.event-detail-content {
+  padding: 28px;
+}
+
+.category {
+  color: #d94b40;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: #1d3343;
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.organization {
+  color: #73808b;
+  margin: 8px 0 20px;
+}
+
+.edit-event-link {
+  color: #1d6971;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.application-action {
+  margin-top: 24px;
+}
+
+.application-action button {
+  background: #d94b40;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.application-action button:hover:not(:disabled) {
+  background: #c83e34;
+}
+
+.application-action button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.application-error {
+  background: #fff1ef;
+  border-radius: 6px;
+  color: #b43c33;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+
+.application-success {
+  background: #e4f5ea;
+  border-radius: 6px;
+  color: #287149;
+  font-size: 13px;
+  padding: 12px;
+}
+
+.application-success a,
+.application-login a {
+  color: #1d6971;
+  font-weight: 600;
+}
+
+.description {
+  color: #52616d;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.event-facts {
+  border-top: 1px solid #e4e9ec;
+  display: grid;
+  gap: 18px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 24px 0 0;
+  padding-top: 20px;
+}
+
+.event-facts dt {
+  color: #73808b;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.event-facts dd {
+  color: #1d3343;
+  margin: 0;
+}
+
+.page-state {
+  color: #52616d;
+  margin: 20px 0;
+}
+
+.page-state h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.page-state p {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .event-detail-content {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .event-facts {
+    grid-template-columns: 1fr;
+  }
+}

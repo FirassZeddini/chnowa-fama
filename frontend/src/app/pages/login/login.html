@@ -1,0 +1,52 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1 id="login-title">Sign in</h1>
+    <p class="intro">Sign in to continue to Chnowa Fama?</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="username"
+        [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+        aria-describedby="email-error"
+      />
+      @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+        <p class="field-error" id="email-error">Email is required.</p>
+      } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+        <p class="field-error" id="email-error">Enter a valid email address.</p>
+      }
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+        aria-describedby="password-error"
+      />
+      @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+        <p class="field-error" id="password-error">Password is required.</p>
+      }
+
+      @if (errorMessage()) {
+        <p class="form-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    @if (authService.user(); as user) {
+      <p class="signed-in-message" role="status">Signed in as {{ user.fullName }}.</p>
+    }
+
+    <p class="account-link">New here? <a routerLink="/register/student">Create a student account</a></p>
+    <p class="account-link">Represent an organization? <a routerLink="/register/organization">Register your organization</a></p>
+  </section>
+</main>

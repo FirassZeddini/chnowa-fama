@@ -53,13 +53,22 @@
         </label>
       </div>
 
-      <div class="event-grid">
-        @for (event of filteredEvents(); track event.id) {
-          <app-event-card [event]="event"></app-event-card>
-        } @empty {
-          <p class="empty-state">No events match your filters.</p>
-        }
-      </div>
+      @if (isLoading()) {
+        <p class="loading-state" role="status">Loading events...</p>
+      } @else if (loadError()) {
+        <div class="error-state" role="alert">
+          <p>{{ loadError() }}</p>
+          <button type="button" (click)="loadEvents()">Try again</button>
+        </div>
+      } @else {
+        <div class="event-grid">
+          @for (event of filteredEvents(); track event.id) {
+            <app-event-card [event]="event"></app-event-card>
+          } @empty {
+            <p class="empty-state">No events match your filters.</p>
+          }
+        </div>
+      }
     </div>
   </section>
 </main>

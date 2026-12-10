@@ -5,8 +5,33 @@
   </a>
 
   <nav class="primary-nav" aria-label="Main navigation">
-    <a class="nav-link active" href="#events" aria-current="page">Events</a>
-    <a class="nav-link" href="#organizations">Organizations</a>
-    <a class="login-link" href="#login">Login</a>
+    <a class="nav-link active" routerLink="/">Events</a>
+    <a class="nav-link" routerLink="/organizations">Organizations</a>
+    @if (canViewApplications()) {
+      <a class="nav-link" routerLink="/student/applications">My Applications</a>
+    }
+    @if (canCreateEvents()) {
+      <a class="nav-link" routerLink="/organizer/events/new">Create event</a>
+    }
+    @if (canReviewApplications()) {
+      <a class="nav-link" routerLink="/organizer/applications">Review applications</a>
+    }
+    @if (organizationApprovalPending()) {
+      <span
+        class="approval-pending"
+        role="status"
+        title="Your organization is awaiting administrator approval"
+      >
+        Approval pending
+      </span>
+    }
+    @if (!authService.isSignedIn()) {
+      <a class="login-link" routerLink="/login">Login</a>
+    } @else {
+      <button class="logout-button" type="button" (click)="logout()">Log out</button>
+    }
+    @if (sessionError()) {
+      <span class="session-error" role="alert">Could not verify your sign-in session.</span>
+    }
   </nav>
 </header>
