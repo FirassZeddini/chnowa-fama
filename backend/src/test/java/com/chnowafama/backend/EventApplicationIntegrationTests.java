@@ -115,6 +115,43 @@ class EventApplicationIntegrationTests {
 	}
 
 	@Test
+	void studentCanReapplyAfterWithdrawingTheirApplication() throws Exception {
+		User student = createUser("student@example.com", UserRole.STUDENT);
+		Event event = createEvent(LocalDateTime.now().plusDays(1));
+		String token = tokenFor(student);
+
+		MvcResult firstSubmission = mockMvc.perform(post("/api/events/" + event.getId() + "/applications")
+					.header("Authorization", "Bearer " + token))
+				.andExpect(status().isCreated())
+				.andReturn();
+		JsonNode originalApplication = objectMapper.readTree(
+				firstSubmission.getResponse().getContentAsString());
+		long applicationId = originalApplication.path("id").asLong();
+		String originalSubmittedAt = originalApplication.path("submittedAt").asText();
+
+		mockMvc.perform(patch("/api/applications/" + applicationId + "/withdraw")
+					.header("Authorization", "Bearer " + token))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.status").value("WITHDRAWN"));
+
+		MvcResult reapplicationResult = mockMvc.perform(
+				post("/api/events/" + event.getId() + "/applications")
+						.header("Authorization", "Bearer " + token))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.id").value(applicationId))
+				.andExpect(jsonPath("$.status").value("PENDING"))
+				.andReturn();
+		JsonNode reapplication = objectMapper.readTree(
+				reapplicationResult.getResponse().getContentAsString());
+		assertThat(LocalDateTime.parse(reapplication.path("submittedAt").asText()))
+				.isAfter(LocalDateTime.parse(originalSubmittedAt));
+
+		assertThat(applicationRepository.count()).isEqualTo(1);
+		assertThat(applicationRepository.findById(applicationId).orElseThrow().getStatus().name())
+				.isEqualTo("PENDING");
+	}
+
+	@Test
 	void studentCannotApplyAfterTheDeadline() throws Exception {
 		User student = createUser("student@example.com", UserRole.STUDENT);
 		Event event = createEvent(LocalDateTime.now().minusDays(1));

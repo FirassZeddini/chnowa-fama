@@ -99,6 +99,25 @@
   -webkit-line-clamp: 2;
 }
 
+.save-button {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  color: #52616d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  margin: 0 0 12px;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.save-button.is-saved {
+  color: #287149;
+  font-weight: 700;
+}
+
 .event-details {
   color: #52616d;
   display: grid;

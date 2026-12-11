@@ -34,6 +34,12 @@ export class ApplicationService {
     );
   }
 
+  removeWithdrawn(applicationId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${environment.apiBaseUrl}/api/applications/${applicationId}`,
+    );
+  }
+
   getForOrganizer(): Observable<OrganizerApplication[]> {
     return this.http.get<OrganizerApplication[]>(
       `${environment.apiBaseUrl}/api/organizer/applications`,

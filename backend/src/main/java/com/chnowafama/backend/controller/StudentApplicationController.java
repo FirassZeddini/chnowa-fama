@@ -18,6 +18,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -80,5 +81,30 @@ public class StudentApplicationController {
 			@AuthenticationPrincipal CustomUserDetails authenticatedUser) {
 		return ResponseEntity.ok(
 				applicationService.withdrawApplication(authenticatedUser.getId(), applicationId));
+	}
+
+	@DeleteMapping("/{applicationId}")
+	@Operation(
+		summary = "Delete my withdrawn application",
+		description = "Permanently deletes the authenticated student's withdrawn application. "
+				+ "Only withdrawn applications can be deleted."
+	)
+	@ApiResponses({
+		@ApiResponse(responseCode = "204", description = "Withdrawn application deleted"),
+		@ApiResponse(responseCode = "401", description = "Authentication required",
+				content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "403", description = "STUDENT role required",
+				content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "404", description = "Application not found for this student",
+				content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "409", description = "Only withdrawn applications can be deleted",
+				content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+	})
+	public ResponseEntity<Void> deleteWithdrawnApplication(
+			@Parameter(description = "Application identifier", required = true)
+			@PathVariable Long applicationId,
+			@AuthenticationPrincipal CustomUserDetails authenticatedUser) {
+		applicationService.deleteWithdrawnApplication(authenticatedUser.getId(), applicationId);
+		return ResponseEntity.noContent().build();
 	}
 }

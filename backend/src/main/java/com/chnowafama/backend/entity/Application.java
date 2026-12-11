@@ -43,7 +43,7 @@ public class Application {
 	@Column(name = "application_status", nullable = false, length = 30)
 	private ApplicationStatus status = ApplicationStatus.PENDING;
 
-	@Column(name = "submitted_at", nullable = false, updatable = false)
+	@Column(name = "submitted_at", nullable = false)
 	private LocalDateTime submittedAt;
 
 	protected Application() {
@@ -82,6 +82,11 @@ public class Application {
 
 	public void setStatus(ApplicationStatus status) {
 		this.status = status;
+	}
+
+	public void reapply() {
+		this.status = ApplicationStatus.PENDING;
+		this.submittedAt = LocalDateTime.now();
 	}
 
 	public LocalDateTime getSubmittedAt() {

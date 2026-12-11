@@ -45,6 +45,26 @@
   margin-bottom: 14px;
 }
 
+.saved-filter {
+  align-items: center;
+  color: #52616d;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  margin: -2px 0 14px;
+}
+
+.saved-filter input {
+  accent-color: #287149;
+  height: 15px;
+  margin: 0;
+  width: 15px;
+}
+
+.saved-count {
+  color: #73808b;
+}
+
 .search-field,
 .select-field {
   align-items: center;

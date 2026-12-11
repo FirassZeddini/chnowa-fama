@@ -56,7 +56,10 @@
                 </div>
                 <div>
                   <dt>Application deadline</dt>
-                  <dd>{{ detailState.event.applicationDeadline | date: 'd MMM yyyy, HH:mm' }}</dd>
+                  <dd>
+                    {{ detailState.event.applicationDeadline | date: 'd MMM yyyy, HH:mm' }}
+                    · {{ detailState.event.applicationDeadline | eventDeadlineStatus }}
+                  </dd>
                 </div>
                 <div>
                   <dt>Price</dt>

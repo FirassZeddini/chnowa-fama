@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 /** Data access for student event applications. */
 public interface ApplicationRepository extends JpaRepository<Application, Long> {
 
-	boolean existsByStudentIdAndEventId(Long studentId, Long eventId);
+	Optional<Application> findByStudentIdAndEventId(Long studentId, Long eventId);
 
 	List<Application> findAllByStudentIdOrderBySubmittedAtDescIdDesc(Long studentId);
 

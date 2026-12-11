@@ -20,8 +20,11 @@ export class MyApplications implements OnInit {
   readonly applications = signal<EventApplication[]>([]);
   readonly isLoading = signal(true);
   readonly isWithdrawingId = signal<number | null>(null);
+  readonly isDeletingId = signal<number | null>(null);
   readonly pageError = signal<string | null>(null);
   readonly withdrawalErrors = signal<Record<number, string>>({});
+  readonly deletionErrors = signal<Record<number, string>>({});
+  readonly deletionNotice = signal<string | null>(null);
   readonly withdrawnApplicationId = signal<number | null>(null);
 
   ngOnInit(): void {
@@ -52,7 +55,8 @@ export class MyApplications implements OnInit {
   withdraw(application: EventApplication): void {
     if (
       application.status !== 'PENDING' ||
-      this.isWithdrawingId() !== null
+      this.isWithdrawingId() !== null ||
+      this.isDeletingId() !== null
     ) {
       return;
     }
@@ -86,6 +90,46 @@ export class MyApplications implements OnInit {
             [application.id]: getApiErrorMessage(
               error,
               'Could not withdraw this application. Please try again.',
+            ),
+          }));
+        },
+      });
+  }
+
+  removeWithdrawn(application: EventApplication): void {
+    if (
+      application.status !== 'WITHDRAWN' ||
+      this.isDeletingId() !== null ||
+      this.isWithdrawingId() !== null
+    ) {
+      return;
+    }
+
+    this.isDeletingId.set(application.id);
+    this.deletionNotice.set(null);
+    const errors = { ...this.deletionErrors() };
+    delete errors[application.id];
+    this.deletionErrors.set(errors);
+
+    this.applicationService
+      .removeWithdrawn(application.id)
+      .pipe(
+        finalize(() => this.isDeletingId.set(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: () => {
+          this.applications.update((applications) =>
+            applications.filter((current) => current.id !== application.id),
+          );
+          this.deletionNotice.set('Withdrawn application removed.');
+        },
+        error: (error: unknown) => {
+          this.deletionErrors.update((currentErrors) => ({
+            ...currentErrors,
+            [application.id]: getApiErrorMessage(
+              error,
+              'Could not remove this withdrawn application. Please try again.',
             ),
           }));
         },

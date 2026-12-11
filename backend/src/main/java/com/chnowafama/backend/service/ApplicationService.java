@@ -54,8 +54,16 @@ public class ApplicationService {
 		if (LocalDateTime.now().isAfter(event.getApplicationDeadline())) {
 			throw new BadRequestException("The application deadline has passed");
 		}
-		if (applicationRepository.existsByStudentIdAndEventId(studentId, eventId)) {
-			throw new ConflictException("You have already applied to this event");
+		Application existingApplication = applicationRepository
+				.findByStudentIdAndEventId(studentId, eventId)
+				.orElse(null);
+		if (existingApplication != null) {
+			if (existingApplication.getStatus() != ApplicationStatus.WITHDRAWN) {
+				throw new ConflictException("You have already applied to this event");
+			}
+
+			existingApplication.reapply();
+			return toResponse(applicationRepository.save(existingApplication));
 		}
 
 		Application application = applicationRepository.save(new Application(student, event));
@@ -81,6 +89,18 @@ public class ApplicationService {
 
 		application.setStatus(ApplicationStatus.WITHDRAWN);
 		return toResponse(applicationRepository.save(application));
+	}
+
+	@Transactional
+	public void deleteWithdrawnApplication(Long studentId, Long applicationId) {
+		findStudent(studentId);
+		Application application = applicationRepository.findByIdAndStudentId(applicationId, studentId)
+				.orElseThrow(() -> new ResourceNotFoundException("Application not found"));
+		if (application.getStatus() != ApplicationStatus.WITHDRAWN) {
+			throw new ConflictException("Only withdrawn applications can be deleted");
+		}
+
+		applicationRepository.delete(application);
 	}
 
 	@Transactional(readOnly = true)

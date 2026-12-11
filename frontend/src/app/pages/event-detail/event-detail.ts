@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, distinctUntilChanged, finalize, map, of, switchMap } from 'rxjs';
 import { EventItem } from '../../models/event';
+import { EventDeadlineStatusPipe } from '../../pipes/event-deadline-status.pipe';
 import { ApplicationService } from '../../services/application';
 import { getApiErrorMessage } from '../../services/api-error-message';
 import { AuthService } from '../../services/auth';
@@ -18,7 +19,7 @@ type EventDetailState =
 
 @Component({
   selector: 'app-event-detail',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, EventDeadlineStatusPipe, RouterLink],
   templateUrl: './event-detail.html',
   styleUrl: './event-detail.scss',
 })

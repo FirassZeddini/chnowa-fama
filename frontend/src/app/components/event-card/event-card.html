@@ -16,6 +16,16 @@
       <p class="organization">by {{ event.organization.name }}</p>
       <p class="event-description">{{ event.description }}</p>
 
+      <button
+        class="save-button"
+        type="button"
+        [class.is-saved]="isSaved"
+        [attr.aria-pressed]="isSaved"
+        (click)="toggleSaved()"
+      >
+        {{ isSaved ? 'Saved for later' : 'Save for later' }}
+      </button>
+
       <div class="event-details">
         <p>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -35,6 +45,7 @@
 
       <p class="application-deadline">
         Apply before {{ event.applicationDeadline | date: 'd MMM yyyy' }}
+        · {{ event.applicationDeadline | eventDeadlineStatus }}
       </p>
 
       @if (isDeadlinePassed) {

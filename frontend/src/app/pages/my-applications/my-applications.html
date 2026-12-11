@@ -4,6 +4,9 @@
     <section class="applications-card" aria-labelledby="applications-title">
       <p class="eyebrow">STUDENT</p>
       <h1 id="applications-title">My Applications</h1>
+      @if (deletionNotice()) {
+        <p class="success-message" role="status">{{ deletionNotice() }}</p>
+      }
 
       @if (isLoading()) {
         <p class="page-state" role="status">Loading your applications...</p>
@@ -38,13 +41,28 @@
                 <button
                   class="withdraw-button"
                   type="button"
-                  [disabled]="isWithdrawingId() !== null"
+                  [disabled]="isWithdrawingId() !== null || isDeletingId() !== null"
                   (click)="withdraw(application)"
                 >
                   {{
                     isWithdrawingId() === application.id
                       ? 'Withdrawing...'
                       : 'Withdraw application'
+                  }}
+                </button>
+              }
+
+              @if (application.status === 'WITHDRAWN') {
+                <button
+                  class="remove-button"
+                  type="button"
+                  [disabled]="isDeletingId() !== null || isWithdrawingId() !== null"
+                  (click)="removeWithdrawn(application)"
+                >
+                  {{
+                    isDeletingId() === application.id
+                      ? 'Removing...'
+                      : 'Remove withdrawn application'
                   }}
                 </button>
               }
@@ -58,6 +76,11 @@
               @if (withdrawalErrors()[application.id]) {
                 <p class="form-error" role="alert">
                   {{ withdrawalErrors()[application.id] }}
+                </p>
+              }
+              @if (deletionErrors()[application.id]) {
+                <p class="form-error" role="alert">
+                  {{ deletionErrors()[application.id] }}
                 </p>
               }
             </li>
