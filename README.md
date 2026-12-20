@@ -145,4 +145,3 @@ The course requires a GitHub repository in the course organization, a feature br
 - [Docker Compose documentation](https://docs.docker.com/compose/)
 - [MySQL documentation](https://dev.mysql.com/doc/)
 
-Add citations here for any external code, designs, or assets used in the project.
